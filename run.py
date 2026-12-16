@@ -40,16 +40,16 @@ if __name__ == "__main__":     # makes sure the examples run only when this file
     s["q1"].setNext("e", "Z0", "qf", ["Z0"])       # uses epsilon to move to qf without consuming input
 
     # initialize NPDA
-    npda = NPDA(                                      # creates the first NPDA
-        states=states,                                # provides all the states
-        finalStates=["qf"],                           # identifies qf as the accepting state
-        sigma=["0", "1"],                             # defines 0 and 1 as valid input symbols
-        mode="final"                                  # accepts when the machine reaches a final state
+    npda = NPDA(                                   # creates the first NPDA
+        states=states,                             # provides all the states
+        finalStates=["qf"],                        # identifies qf as the accepting state
+        sigma=["0", "1"],                          # defines 0 and 1 as valid input symbols
+        mode="final"                               # accepts when the machine reaches a final state
     )
 
     # run NPDA on input
-    input_string = "0011"                            # sets the input string to be tested
-    npda.deltaHat(input_string, printing=True)       # runs the NPDA and displays its computation path
+    input_string = "0011"                          # sets the input string to be tested
+    npda.deltaHat(input_string, printing=True)     # runs the NPDA and displays its computation path
 
 
     # ---------- EXAMPLE 2 (nondeterministic): even palindromes ww^R ----------
